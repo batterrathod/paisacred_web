@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Agent with Voice Commands - Iframe Integration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        /* Main content with iframe */
+        
+        .main-content {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        /* Iframe container */
+        
+        .iframe-container {
+            flex: 2;
+            min-width: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .iframe-container iframe {
+            width: 100%;
+            height: 70vh;
+            border: none;
+            display: block;
+        }
+        /* Control panel */
+        
+        .control-panel {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-panel h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .voice-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .voice-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .voice-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .status-card {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .status-card .label {
+            font-weight: bold;
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .status-card .value {
+            color: #333;
+            font-size: 14px;
+            word-break: break-word;
+        }
+        
+        .command-list {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            height: 200px;
+            overflow-y: auto;
+        }
+        
+        .command-list .title {
+            color: #4ec9b0;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        
+        .command-item {
+            padding: 4px 0;
+            border-bottom: 1px solid #333;
+            font-size: 11px;
+        }
+        
+        .command-item .cmd {
+            color: #ce9178;
+        }
+        
+        .command-item .desc {
+            color: #9cdcfe;
+        }
+        
+        .log-area {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            height: 150px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .log-entry {
+            padding: 3px 0;
+            border-bottom: 1px solid #333;
+            font-size: 10px;
+        }
+        
+        .log-entry.voice {
+            color: #4ec9b0;
+        }
+        
+        .log-entry.command {
+            color: #ce9178;
+        }
+        
+        .log-entry.error {
+            color: #f48771;
+        }
+        
+        .task-input-area {
+            margin-top: 15px;
+        }
+        
+        .task-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .submit-btn:hover {
+            background: #45a049;
+        }
+        
+        @media (max-width: 768px) {
+            .iframe-container {
+                min-width: 100%;
+            }
+            .iframe-container iframe {
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Page Agent with Voice Commands</h1>
+            <p>Control any website inside the iframe using voice commands</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Iframe Container - Replace src with your target website -->
+            <div class="iframe-container">
+                <iframe id="targetFrame" src="https://github.com/alibaba/page-agent/tree/main" title="Target Website" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads allow-top-navigation"></iframe>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h3>🎤 Voice Control Panel</h3>
+
+                <div class="voice-controls">
+                    <button id="startVoiceBtn" class="voice-btn">
+                        🎤 Start Voice
+                    </button>
+                    <button id="stopVoiceBtn" class="voice-btn">
+                        🔴 Stop Voice
+                    </button>
+                    <button id="testVoiceBtn" class="voice-btn">
+                        🗣️ Test Voice
+                    </button>
+                </div>
+
+                <div class="status-card">
+                    <div class="label">🎙️ Voice Status</div>
+                    <div class="value" id="voiceStatus">Inactive</div>
+                    <div class="label" style="margin-top: 10px;">📝 Last Command</div>
+                    <div class="value" id="lastCommand">None</div>
+                    <div class="label" style="margin-top: 10px;">🌐 Target URL</div>
+                    <div class="value" id="targetUrl">example.com</div>
+                </div>
+
+                <div class="command-list">
+                    <div class="title">📖 Voice Commands:</div>
+                    <div class="command-item"><span class="cmd">"stop"</span> - <span class="desc">Stop current task</span></div>
+                    <div class="command-item"><span class="cmd">"click [number]"</span> - <span class="desc">Click element by index</span></div>
+                    <div class="command-item"><span class="cmd">"scroll down/up"</span> - <span class="desc">Scroll the page</span></div>
+                    <div class="command-item"><span class="cmd">"type [text] in [number]"</span> - <span class="desc">Type in input field</span></div>
+                    <div class="command-item"><span class="cmd">"status"</span> - <span class="desc">Get agent status</span></div>
+                    <div class="command-item"><span class="cmd">"help"</span> - <span class="desc">Show all commands</span></div>
+                    <div class="command-item"><span class="cmd">Any phrase</span> - <span class="desc">Start new task</span></div>
+                </div>
+
+                <div class="task-input-area">
+                    <input type="text" id="taskInput" class="task-input" placeholder="Or type a task here..." />
+                    <button id="submitTaskBtn" class="submit-btn">Execute Task</button>
+                </div>
+
+                <div class="log-area" id="logArea">
+                    <div class="log-entry">🎤 Voice Command System Ready</div>
+                    <div class="log-entry">💡 Click "Start Voice" and speak a command</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Agent Script (minified version from your original) -->
+    <script>
+        // Your original Page Agent script goes here
+        // (the entire (function(){var __vite_style__=document.createElement... etc.)
+        // PASTE THE ENTIRE PAGE AGENT SCRIPT HERE
+    </script>
+
+    <script>
+        // ============================================
+        // INTEGRATION SCRIPT - Connects Page Agent to iframe
+        // ============================================
+
+        (function() {
+            var targetFrame = document.getElementById('targetFrame');
+            var logArea = document.getElementById('logArea');
+            var voiceStatusSpan = document.getElementById('voiceStatus');
+            var lastCommandSpan = document.getElementById('lastCommand');
+            var targetUrlSpan = document.getElementById('targetUrl');
+            var taskInput = document.getElementById('taskInput');
+            var submitBtn = document.getElementById('submitTaskBtn');
+            var startVoiceBtn = document.getElementById('startVoiceBtn');
+            var stopVoiceBtn = document.getElementById('stopVoiceBtn');
+            var testVoiceBtn = document.getElementById('testVoiceBtn');
+
+            var pageAgent = null;
+            var voiceController = null;
+            var frameLoaded = false;
+
+            // Update URL display
+            function updateUrlDisplay() {
+                try {
+                    var frameUrl = targetFrame.contentWindow.location.href;
+                    targetUrlSpan.textContent = frameUrl;
+                } catch (e) {
+                    targetUrlSpan.textContent = targetFrame.src;
+                }
+            }
+
+            // Add log entry
+            function addLog(message, type) {
+                if (!logArea) return;
+                var logEntry = document.createElement('div');
+                logEntry.className = 'log-entry ' + (type || 'info');
+                logEntry.textContent = '[' + new Date().toLocaleTimeString() + '] ' + message;
+                logArea.appendChild(logEntry);
+                logArea.scrollTop = logArea.scrollHeight;
+
+                // Keep last 100 entries
+                while (logArea.children.length > 100) {
+                    logArea.removeChild(logArea.firstChild);
+                }
+            }
+
+            // Update voice status
+            function updateVoiceStatus(isActive) {
+                if (voiceStatusSpan) {
+                    voiceStatusSpan.textContent = isActive ? 'Listening... 🎤' : 'Inactive';
+                    voiceStatusSpan.style.color = isActive ? '#4caf50' : '#666';
+                }
+                if (startVoiceBtn && stopVoiceBtn) {
+                    if (isActive) {
+                        startVoiceBtn.classList.add('active');
+                        stopVoiceBtn.classList.remove('active');
+                    } else {
+                        startVoiceBtn.classList.remove('active');
+                        stopVoiceBtn.classList.add('active');
+                    }
+                }
+            }
+
+            // Update last command
+            function updateLastCommand(command) {
+                if (lastCommandSpan) {
+                    lastCommandSpan.textContent = command;
+                }
+            }
+
+            // ============================================
+            // WAIT FOR PAGE AGENT TO LOAD
+            // ============================================
+
+            function waitForPageAgent() {
+                return new Promise(function(resolve) {
+                    var checkInterval = setInterval(function() {
+                        if (window.pageAgent) {
+                            clearInterval(checkInterval);
+                            resolve(window.pageAgent);
+                        }
+                    }, 100);
+                });
+            }
+
+            // ============================================
+            // VOICE CONTROLLER FOR IFRAME
+            // ============================================
+
+            class IframeVoiceController {
+                constructor(agent, frame) {
+                    this.agent = agent;
+                    this.frame = frame;
+                    this.isListening = false;
+                    this.recognition = null;
+                    this.synthesis = window.speechSynthesis;
+                    this.language = 'en-US';
+
+                    this.setupSpeechRecognition();
+                    this.log('✅ Voice Control Ready for iframe', 'success');
+                }
+
+                setupSpeechRecognition() {
+                    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+                    if (!SpeechRecognition) {
+                        this.log('❌ Speech recognition not supported', 'error');
+                        return;
+                    }
+
+                    this.recognition = new SpeechRecognition();
+                    this.recognition.continuous = true;
+                    this.recognition.interimResults = true;
+                    this.recognition.lang = this.language;
+
+                    var self = this;
+
+                    this.recognition.onstart = function() {
+                        self.isListening = true;
+                        updateVoiceStatus(true);
+                        self.log('🎤 Listening... Speak now', 'voice');
+                        self.speak('Listening for commands');
+                    };
+
+                    this.recognition.onend = function() {
+                        self.isListening = false;
+                        updateVoiceStatus(false);
+                        self.log('🔴 Voice recognition stopped', 'voice');
+                    };
+
+                    this.recognition.onerror = function(event) {
+                        self.log('❌ Recognition error: ' + event.error, 'error');
+                        updateVoiceStatus(false);
+                    };
+
+                    this.recognition.onresult = function(event) {
+                        var transcript = '';
+                        for (var i = 0; i < event.results.length; i++) {
+                            transcript += event.results[i][0].transcript;
+                        }
+                        transcript = transcript.toLowerCase();
+
+                        if (event.results[0].isFinal) {
+                            self.log('🎤 Heard: "' + transcript + '"', 'voice');
+                            self.processCommand(transcript);
+                        }
+                    };
+                }
+
+                processCommand(transcript) {
+                    updateLastCommand(transcript);
+
+                    // Check for commands
+                    if (transcript.match(/^(stop|stop agent|stop task)$/i)) {
+                        this.stopTask();
+                    } else if (transcript.match(/^click (\d+)$/i)) {
+                        var match = transcript.match(/^click (\d+)$/i);
+                        this.clickElement(parseInt(match[1]));
+                    } else if (transcript.match(/^scroll (down|up)$/i)) {
+                        var match = transcript.match(/^scroll (down|up)$/i);
+                        this.scrollPage(match[1]);
+                    } else if (transcript.match(/^type (.+) in (\d+)$/i)) {
+                        var match = transcript.match(/^type (.+) in (\d+)$/i);
+                        this.typeInElement(match[1], parseInt(match[2]));
+                    } else if (transcript.match(/^(what are you doing|status)$/i)) {
+                        this.getStatus();
+                    } else if (transcript.match(/^help$/i)) {
+                        this.showHelp();
+                    } else if (transcript.length > 3) {
+                        // Treat as new task
+                        this.startTask(transcript);
+                    }
+                }
+
+                stopTask() {
+                    if (this.agent && this.agent.status === 'running') {
+                        this.agent.stop();
+                        this.speak('Task stopped');
+                        this.log('⏹️ Task stopped', 'command');
+                    } else {
+                        this.speak('No task running');
+                    }
+                }
+
+                clickElement(index) {
+                    var self = this;
+                    if (this.agent && this.agent.pageController) {
+                        this.agent.pageController.clickElement(index)
+                            .then(function() {
+                                self.speak('Clicked element ' + index);
+                                self.log('🖱️ Clicked element ' + index, 'command');
+                            })
+                            .catch(function(error) {
+                                self.speak('Failed to click');
+                                self.log('❌ Click failed: ' + error.message, 'error');
+                            });
+                    }
+                }
+
+                scrollPage(direction) {
+                    var self = this;
+                    var isDown = direction === 'down';
+                    if (this.agent && this.agent.pageController) {
+                        this.agent.pageController.scroll({
+                                down: isDown,
+                                num_pages: 0.5
+                            })
+                            .then(function() {
+                                self.speak('Scrolling ' + direction);
+                                self.log('📜 Scrolled ' + direction, 'command');
+                            })
+                            .catch(function(error) {
+                                self.log('❌ Scroll failed: ' + error.message, 'error');
+                            });
+                    }
+                }
+
+                typeInElement(text, index) {
+                    var self = this;
+                    if (this.agent && this.agent.pageController) {
+                        this.agent.pageController.inputText(index, text)
+                            .then(function() {
+                                self.speak('Typed in element ' + index);
+                                self.log('⌨️ Typed "' + text + '"', 'command');
+                            })
+                            .catch(function(error) {
+                                self.speak('Failed to type');
+                                self.log('❌ Type failed: ' + error.message, 'error');
+                            });
+                    }
+                }
+
+                getStatus() {
+                    if (this.agent) {
+                        var status = this.agent.status;
+                        this.speak('Status: ' + status);
+                        this.log('📊 Status: ' + status, 'command');
+                    }
+                }
+
+                showHelp() {
+                    var helpText = 'Commands: stop, click number, scroll up or down, type text in number, status, or speak any task';
+                    this.speak(helpText);
+                    this.log('📖 ' + helpText, 'command');
+                }
+
+                startTask(task) {
+                    if (this.agent) {
+                        this.log('🎯 New task: "' + task + '"', 'command');
+                        this.speak('Starting task');
+                        this.agent.execute(task);
+                    }
+                }
+
+                speak(text) {
+                    if (!text) return;
+                    if (this.synthesis) {
+                        this.synthesis.cancel();
+                        var utterance = new SpeechSynthesisUtterance(text);
+                        utterance.lang = this.language;
+                        utterance.rate = 0.9;
+                        this.synthesis.speak(utterance);
+                    }
+                }
+
+                log(message, type) {
+                    addLog(message, type);
+                }
+
+                start() {
+                    if (this.recognition && !this.isListening) {
+                        this.recognition.start();
+                    }
+                }
+
+                stop() {
+                    if (this.recognition && this.isListening) {
+                        this.recognition.stop();
+                    }
+                }
+
+                test() {
+                    this.speak('Voice system is working');
+                    this.log('🔊 Test voice output', 'voice');
+                }
+            }
+
+            // ============================================
+            // INITIALIZE EVERYTHING
+            // ============================================
+
+            async function initialize() {
+                addLog('🔄 Initializing Page Agent...', 'info');
+
+                // Wait for Page Agent to load
+                pageAgent = await waitForPageAgent();
+                addLog('✅ Page Agent loaded', 'success');
+
+                // Override language to English
+                if (pageAgent.config && pageAgent.config.language === 'zh-CN') {
+                    pageAgent.config.language = 'en-US';
+                    addLog('🌐 Language set to English', 'info');
+                }
+
+                // Create voice controller
+                voiceController = new IframeVoiceController(pageAgent, targetFrame);
+
+                // Setup button handlers
+                if (startVoiceBtn) {
+                    startVoiceBtn.onclick = function() {
+                        if (voiceController) voiceController.start();
+                    };
+                }
+
+                if (stopVoiceBtn) {
+                    stopVoiceBtn.onclick = function() {
+                        if (voiceController) voiceController.stop();
+                    };
+                }
+
+                if (testVoiceBtn) {
+                    testVoiceBtn.onclick = function() {
+                        if (voiceController) voiceController.test();
+                    };
+                }
+
+                if (submitBtn && taskInput) {
+                    submitBtn.onclick = function() {
+                        var task = taskInput.value.trim();
+                        if (task && pageAgent) {
+                            pageAgent.execute(task);
+                            addLog('📝 Manual task: "' + task + '"', 'command');
+                            taskInput.value = '';
+                        }
+                    };
+
+                    taskInput.onkeypress = function(e) {
+                        if (e.key === 'Enter') {
+                            submitBtn.click();
+                        }
+                    };
+                }
+
+                // Auto-start voice after 1 second
+                setTimeout(function() {
+                    if (voiceController) {
+                        voiceController.start();
+                        addLog('🎤 Voice control auto-started', 'success');
+                    }
+                }, 1500);
+
+                // Update URL periodically
+                setInterval(updateUrlDisplay, 2000);
+                updateUrlDisplay();
+            }
+
+            // Start initialization
+            initialize();
+        })();
+    </script>
+</body>
+
+</html>

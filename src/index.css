@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+
+  /* Standard Padding for Sections */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Standard Sizing for Layout */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Standard Typography for Titles & Subtitles */
+  .section-title {
+    @apply font-serif text-3xl md:text-5xl font-black text-slate-900 mb-6;
+  }
+
+  .section-subtitle {
+    @apply text-base md:text-lg text-slate-600 mb-12 max-w-2xl font-sans leading-relaxed;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+
+body {
+  font-family: theme("fontFamily.sans");
+}
+
+/* Smooth hover transitions */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.share-btn {
+  @apply flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:bg-orange-50 hover:text-orange-600;
+}
+
+/* Scrollbar hide utility */
+.scroll-bar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-bar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Font Roboto for currency */
+.font-roboto {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Bank logo placeholder styles */
+.hdfc-bank,
+.icici-bank,
+.axis-bank,
+.kotak-mahindra-bank {
+  background-color: #0066FF;
+  border-radius: 4px;
+}
+
+/* Color variables */
+:root {
+  --primary: #0066FF;
+  --primary-50: #E6F0FF;
+  --text-primary: #292B2E;
+  --text-tertiary: #6B7280;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Core values slider styles */
+.core-values-slider {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.core-values-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
