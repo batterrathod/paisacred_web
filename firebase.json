@@ -1,6 +1,12 @@
 {
   "hosting": {
+    "site": "paisacred-5ef3c",
     "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "rewrites": [
       {
         "source": "**",

@@ -39,44 +39,44 @@ const NAV_DATA = {
         title: "Personal Loan",
         href: "/personal-loan",
         items: [
-          { label: "Travel Loan",           href: "/personal-loan/personal-loan-for-travel",            icon: "https://assets.stashfin.com/public/stashfin-cms-website/Travel_9ac23ecf51.svg" },
-          { label: "Marriage Loan",         href: "/personal-loan/personal-loan-for-marriage",          icon: "https://assets.stashfin.com/public/stashfin-cms-website/Marriage_24161d1bbe.svg" },
-          { label: "Medical Loan",          href: "/personal-loan/medical-loan",                        icon: "https://assets.stashfin.com/public/stashfin-cms-website/Medical_7b33b9a873.svg" },
-          { label: "Education Loan",        href: "/personal-loan/personal-loan-for-education",         icon: "https://assets.stashfin.com/public/stashfin-cms-website/Education_4da8cc19d0.svg" },
-          { label: "Home Renovation Loan",  href: "/personal-loan/personal-loan-for-home-renovation",   icon: "https://assets.stashfin.com/public/stashfin-cms-website/Home_Renovation_e651e9152e.svg" },
-          { label: "Car Loan",              href: "/personal-loan/personal-loan-for-car",               icon: "https://assets.stashfin.com/public/stashfin-cms-website/Car_Loan_e8423a9a28.svg" },
-          { label: "Two Wheeler Loan",      href: "/personal-loan/personal-loan-for-two-wheeler-loan",  icon: "https://assets.stashfin.com/public/stashfin-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
-          { label: "Used Car Loan",         href: "/personal-loan/personal-loan-for-used-car",          icon: "https://assets.stashfin.com/public/stashfin-cms-website/Used_Car_Loan_6d6a04afe1.svg" },
+          { label: "Travel Loan",           href: "/personal-loan/personal-loan-for-travel",            icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Travel_9ac23ecf51.svg" },
+          { label: "Marriage Loan",         href: "/personal-loan/personal-loan-for-marriage",          icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Marriage_24161d1bbe.svg" },
+          { label: "Medical Loan",          href: "/personal-loan/medical-loan",                        icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Medical_7b33b9a873.svg" },
+          { label: "Education Loan",        href: "/personal-loan/personal-loan-for-education",         icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Education_4da8cc19d0.svg" },
+          { label: "Home Renovation Loan",  href: "/personal-loan/personal-loan-for-home-renovation",   icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Home_Renovation_e651e9152e.svg" },
+          { label: "Car Loan",              href: "/personal-loan/personal-loan-for-car",               icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Car_Loan_e8423a9a28.svg" },
+          { label: "Two Wheeler Loan",      href: "/personal-loan/personal-loan-for-two-wheeler-loan",  icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
+          { label: "Used Car Loan",         href: "/personal-loan/personal-loan-for-used-car",          icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Used_Car_Loan_6d6a04afe1.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/Personal_loan_banner_1_e06982a015.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Personal_loan_banner_1_e06982a015.png",
           title: "Personal Loan up to ₹5 Lakhs",
           subtitle: "Instant Approval | 100% Digital | Minimal Documentation* | 0% interest up to 30 days.",
         },
       },
       {
         title: "Payments",
-        href: "https://sf.stashfin.com/payments",
+        href: "https://sf.PaisaCred.com/payments",
         items: [
-          { label: "UPI",                     href: "https://sf.stashfin.com/payments",                 icon: "https://assets.stashfin.com/public/stashfin-cms-website/Container_0681a5de11.svg" },
-          { label: "Bill Payment",            href: "https://sf.stashfin.com/payments",                 icon: "https://assets.stashfin.com/public/stashfin-cms-website/Container_4ff6a9a311.svg" },
-          { label: "Credit Card Bill Payment",href: "https://www.stashfin.com/credit-card-bill-payment",icon: "https://assets.stashfin.com/public/stashfin-cms-website/CCBP_f6d09226c0.svg" },
+          { label: "UPI",                     href: "https://sf.PaisaCred.com/payments",                 icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Container_0681a5de11.svg" },
+          { label: "Bill Payment",            href: "https://sf.PaisaCred.com/payments",                 icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Container_4ff6a9a311.svg" },
+          { label: "Credit Card Bill Payment",href: "https://www.PaisaCred.com/credit-card-bill-payment",icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/CCBP_f6d09226c0.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/UPI_Banner_c8c894632a.svg",
-          title: "Bill Payments Using Stashfin UPI",
-          subtitle: "Send money instantly to anyone, pay bills, and make merchant payments with Stashfin's secure UPI service.",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/UPI_Banner_c8c894632a.svg",
+          title: "Bill Payments Using PaisaCred UPI",
+          subtitle: "Send money instantly to anyone, pay bills, and make merchant payments with PaisaCred's secure UPI service.",
         },
       },
       {
         title: "Corporate Bonds",
         href: "/wealth-home",
         items: [
-          { label: "Invest in Bonds",      href: "/wealth-home",            icon: "https://assets.stashfin.com/public/stashfin-cms-website/Invest_in_Bonds_d314711697.svg" },
-          { label: "Investment Dashboard", href: "/investment/bonds/login", icon: "https://assets.stashfin.com/public/stashfin-cms-website/Become_Wealth_Partner_84503e0906.svg" },
+          { label: "Invest in Bonds",      href: "/wealth-home",            icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Invest_in_Bonds_d314711697.svg" },
+          { label: "Investment Dashboard", href: "/investment/bonds/login", icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Become_Wealth_Partner_84503e0906.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/corporate_bonds_banner_1_dedbb9e77d.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/corporate_bonds_banner_1_dedbb9e77d.png",
           title: "Corporate Bonds",
           subtitle: "Diversify your portfolio & compound your income with investment-grade bonds.",
         },
@@ -85,10 +85,10 @@ const NAV_DATA = {
         title: "Insurance",
         href: "/insurance",
         items: [
-          { label: "Loan & EMI Protect", href: "/insurance", icon: "https://assets.stashfin.com/public/stashfin-cms-website/Loan_and_EMI_Protect_e33c0f9fe6.svg" },
+          { label: "Loan & EMI Protect", href: "/insurance", icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Loan_and_EMI_Protect_e33c0f9fe6.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/corporate_bonds_banner_1_1_661fda0c3e.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/corporate_bonds_banner_1_1_661fda0c3e.png",
           title: "Insurance",
           subtitle: "Ensure safety in true form with affordable, high-impact insurance plans.",
         },
@@ -103,13 +103,13 @@ const NAV_DATA = {
         title: "About Us",
         href: "/about-us",
         items: [
-          { label: "Culture",        href: "/culture",                              icon: "https://assets.stashfin.com/public/stashfin-cms-website/Culture_0fa2e86a0a.svg" },
-          { label: "Why Us",         href: "/why-us",                               icon: "https://assets.stashfin.com/public/stashfin-cms-website/Why_us_f5f948c4a8.svg" },
-          { label: "News",           href: "/newsroom",                             icon: "https://assets.stashfin.com/public/stashfin-cms-website/News_2337231809.svg" },
-          { label: "Budget Updates", href: "/blogs/budget-latest-news-and-updates", icon: "https://assets.stashfin.com/public/stashfin-cms-website/Budget_Updates_195ead98f6.svg" },
+          { label: "Culture",        href: "/culture",                              icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Culture_0fa2e86a0a.svg" },
+          { label: "Why Us",         href: "/why-us",                               icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Why_us_f5f948c4a8.svg" },
+          { label: "News",           href: "/newsroom",                             icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/News_2337231809.svg" },
+          { label: "Budget Updates", href: "/blogs/budget-latest-news-and-updates", icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Budget_Updates_195ead98f6.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/Connect_with_us_1_eb3b247d04.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Connect_with_us_1_eb3b247d04.png",
           title: "Connect with us",
           subtitle: "Fund your emergency with minimal documentation and instant disbursal.",
         },
@@ -118,12 +118,12 @@ const NAV_DATA = {
         title: "Careers",
         href: "/careers",
         items: [
-          { label: "Be part of the journey", href: "/careers#join",    icon: "https://assets.stashfin.com/public/stashfin-cms-website/Be_part_of_the_journey_cb187252fb.svg" },
-          { label: "Perks and Benefits",     href: "/careers#perks",   icon: "https://assets.stashfin.com/public/stashfin-cms-website/Perks_and_Benefits_87b0c0a9a1.svg" },
-          { label: "Employee Stories",       href: "/careers#stories", icon: "https://assets.stashfin.com/public/stashfin-cms-website/Employee_Stories_23b32600c5.svg" },
+          { label: "Be part of the journey", href: "/careers#join",    icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Be_part_of_the_journey_cb187252fb.svg" },
+          { label: "Perks and Benefits",     href: "/careers#perks",   icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Perks_and_Benefits_87b0c0a9a1.svg" },
+          { label: "Employee Stories",       href: "/careers#stories", icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Employee_Stories_23b32600c5.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/100_Digital_Process_1_1_d65e6a12f4.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/100_Digital_Process_1_1_d65e6a12f4.png",
           title: "Personal Loan",
           subtitle: "Fund your emergency with minimal documentation and instant disbursal.",
         },
@@ -138,16 +138,16 @@ const NAV_DATA = {
         title: "Calculators",
         href: "/calculators",
         items: [
-          { label: "Travel Loan Calculator",          href: "/calculators/travel-loan-emi-calculator",          icon: "https://assets.stashfin.com/public/stashfin-cms-website/Travel_9ac23ecf51.svg" },
-          { label: "Home Renovation Loan Calculator", href: "/calculators/home-renovation-loan-emi-calculator", icon: "https://assets.stashfin.com/public/stashfin-cms-website/Home_Renovation_e651e9152e.svg" },
-          { label: "Marriage Loan Calculator",        href: "/calculators/marriage-loan-emi-calculator",        icon: "https://assets.stashfin.com/public/stashfin-cms-website/Marriage_24161d1bbe.svg" },
-          { label: "Car Loan Calculator",             href: "/calculators/car-loan-emi-calculator",             icon: "https://assets.stashfin.com/public/stashfin-cms-website/Car_Loan_e8423a9a28.svg" },
-          { label: "Medical Loan Calculator",         href: "/calculators/medical-loan-emi-calculator",         icon: "https://assets.stashfin.com/public/stashfin-cms-website/Medical_7b33b9a873.svg" },
-          { label: "Two Wheeler Loan Calculator",     href: "/calculators/two-wheeler-loan-emi-calculator",     icon: "https://assets.stashfin.com/public/stashfin-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
-          { label: "Education Loan Calculator",       href: "/calculators/education-loan-emi-calculator",       icon: "https://assets.stashfin.com/public/stashfin-cms-website/Education_4da8cc19d0.svg" },
+          { label: "Travel Loan Calculator",          href: "/calculators/travel-loan-emi-calculator",          icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Travel_9ac23ecf51.svg" },
+          { label: "Home Renovation Loan Calculator", href: "/calculators/home-renovation-loan-emi-calculator", icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Home_Renovation_e651e9152e.svg" },
+          { label: "Marriage Loan Calculator",        href: "/calculators/marriage-loan-emi-calculator",        icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Marriage_24161d1bbe.svg" },
+          { label: "Car Loan Calculator",             href: "/calculators/car-loan-emi-calculator",             icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Car_Loan_e8423a9a28.svg" },
+          { label: "Medical Loan Calculator",         href: "/calculators/medical-loan-emi-calculator",         icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Medical_7b33b9a873.svg" },
+          { label: "Two Wheeler Loan Calculator",     href: "/calculators/two-wheeler-loan-emi-calculator",     icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
+          { label: "Education Loan Calculator",       href: "/calculators/education-loan-emi-calculator",       icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Education_4da8cc19d0.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/Calculate_your_EMI_1_12d05c1f2f.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Calculate_your_EMI_1_12d05c1f2f.png",
           title: "Calculate your EMI",
           subtitle: "Fund your emergency with minimal documentation and instant disbursal.",
         },
@@ -156,16 +156,16 @@ const NAV_DATA = {
         title: "Loan App",
         href: "/personal-loan-app",
         items: [
-          { label: "Vehicle Loan App", href: "/personal-loan-app/personal-loan-app-for-vehicle-loan", icon: "https://assets.stashfin.com/public/stashfin-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
-          { label: "Travel Loan App",  href: "/personal-loan-app/personal-loan-app-for-travel",       icon: "https://assets.stashfin.com/public/stashfin-cms-website/Travel_9ac23ecf51.svg" },
-          { label: "Student Loan App", href: "/personal-loan-app/personal-loan-app-for-students",     icon: "https://assets.stashfin.com/public/stashfin-cms-website/Education_d5d06238da.svg" },
-          { label: "Medical Loan App", href: "/personal-loan-app/personal-loan-app-for-medical",      icon: "https://assets.stashfin.com/public/stashfin-cms-website/Medical_7b33b9a873.svg" },
-          { label: "Marriage Loan App",href: "/personal-loan-app/personal-loan-app-for-marriage",     icon: "https://assets.stashfin.com/public/stashfin-cms-website/Marriage_24161d1bbe.svg" },
-          { label: "Car Loan App",     href: "/personal-loan-app/personal-loan-app-for-car",          icon: "https://assets.stashfin.com/public/stashfin-cms-website/Car_Loan_e8423a9a28.svg" },
-          { label: "Bike Loan App",    href: "/personal-loan-app/personal-loan-app-for-bike",         icon: "https://assets.stashfin.com/public/stashfin-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
+          { label: "Vehicle Loan App", href: "/personal-loan-app/personal-loan-app-for-vehicle-loan", icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
+          { label: "Travel Loan App",  href: "/personal-loan-app/personal-loan-app-for-travel",       icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Travel_9ac23ecf51.svg" },
+          { label: "Student Loan App", href: "/personal-loan-app/personal-loan-app-for-students",     icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Education_d5d06238da.svg" },
+          { label: "Medical Loan App", href: "/personal-loan-app/personal-loan-app-for-medical",      icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Medical_7b33b9a873.svg" },
+          { label: "Marriage Loan App",href: "/personal-loan-app/personal-loan-app-for-marriage",     icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Marriage_24161d1bbe.svg" },
+          { label: "Car Loan App",     href: "/personal-loan-app/personal-loan-app-for-car",          icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/Car_Loan_e8423a9a28.svg" },
+          { label: "Bike Loan App",    href: "/personal-loan-app/personal-loan-app-for-bike",         icon: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/2_Wheeler_Loan_900f8970fb.svg" },
         ],
         featured: {
-          img: "https://assets.stashfin.com/public/stashfin-cms-website/100_Digital_Process_1_01ea4d9448.png",
+          img: "https://assets.PaisaCred.com/public/PaisaCred-cms-website/100_Digital_Process_1_01ea4d9448.png",
           title: "100% digital process",
           subtitle: "Fund your emergency with minimal documentation and instant disbursal.",
         },
@@ -384,7 +384,7 @@ function MobileDrawer({ open, onClose, headerLogoUrl }) {
         {/* Footer: Login + Apply Now */}
         <div className="mob-drawer__footer">
           <a
-            href="https://lending-journey.stashfin.com/login"
+            href="https://lending-journey.PaisaCred.com/login"
             target="_blank"
             rel="noreferrer"
             className="mob-login-btn"
@@ -394,7 +394,7 @@ function MobileDrawer({ open, onClose, headerLogoUrl }) {
             Login
           </a>
           <a
-            href="https://lending-journey.stashfin.com/login"
+            href="https://lending-journey.PaisaCred.com/login"
             target="_blank"
             rel="noreferrer"
             className="mob-apply-btn"
@@ -465,7 +465,7 @@ export default function Header() {
     ) : (
       <img
         src={src}
-        alt="Stashfin"
+        alt="PaisaCred"
         style={{ height: 32, width: "auto", maxWidth: 140, objectFit: "contain", display: "block" }}
         onError={(e) => { e.currentTarget.src = FALLBACK_LOGO; }}
       />
@@ -921,7 +921,7 @@ export default function Header() {
         <nav className="sf-nav">
 
           {/* Logo */}
-          <a href="/" aria-label="Stashfin Home" style={{ flexShrink: 0 }}>
+          <a href="/" aria-label="PaisaCred Home" style={{ flexShrink: 0 }}>
             <LogoImg src={headerLogoUrl} />
           </a>
 
@@ -950,7 +950,7 @@ export default function Header() {
           {/* Desktop CTA: Login + Apply Now */}
           <div className="sf-cta-group">
             <a
-              href="https://lending-journey.stashfin.com/login"
+              href="https://lending-journey.PaisaCred.com/login"
               target="_blank"
               rel="noreferrer"
               className="sf-login-btn"
@@ -959,7 +959,7 @@ export default function Header() {
               Login
             </a>
             <a
-              href="https://lending-journey.stashfin.com/login"
+              href="https://lending-journey.PaisaCred.com/login"
               target="_blank"
               rel="noreferrer"
               className="sf-apply-btn"
@@ -971,7 +971,7 @@ export default function Header() {
           {/* Mobile: Login + Apply Now + Hamburger */}
           <div className="sf-mob-actions">
             <a
-              href="https://lending-journey.stashfin.com/login"
+              href="https://lending-journey.PaisaCred.com/login"
               target="_blank"
               rel="noreferrer"
               className="sf-mob-login-btn"
@@ -980,7 +980,7 @@ export default function Header() {
               Login
             </a>
             <a
-              href="https://lending-journey.stashfin.com/login"
+              href="https://lending-journey.PaisaCred.com/login"
               target="_blank"
               rel="noreferrer"
               className="sf-mob-apply-btn"
